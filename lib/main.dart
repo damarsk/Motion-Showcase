@@ -13,7 +13,7 @@ class MainApp extends StatelessWidget {
       home: Scaffold(
         body: SafeArea(
           child: Center(
-            child: Text("Hello, World!", style: TextStyle(fontSize: 24)),
+            child: Text("DaCinema", style: TextStyle(fontSize: 24)),
           ),
         ),
       ),
