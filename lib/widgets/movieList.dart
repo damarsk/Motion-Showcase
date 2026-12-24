@@ -37,7 +37,7 @@ class MovieList extends StatelessWidget {
               final movie = movies[index];
               return _buildMovieCard(
                 title: movie.title,
-                year: movie.releaseYear,
+                year: movie.releaseYear?.toString() ?? "Unknown",
                 rating: movie.rating.toString(),
                 imagePath: movie.bannerAsset,
               );

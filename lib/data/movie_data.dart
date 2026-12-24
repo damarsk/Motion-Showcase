@@ -1,6 +1,6 @@
 import '../models/movie.dart';
 
-const List<Movie> movies = [
+List<Movie> movies = [
   Movie(
     title: "Spiderman 2",
     releaseYear: "2009",

@@ -1,6 +1,7 @@
 class Cinema {
   final String title;
   final String bannerAsset;
+  String? description;
 
-  const Cinema({required this.title, required this.bannerAsset});
+  Cinema({required this.title, required this.bannerAsset, this.description});
 }
