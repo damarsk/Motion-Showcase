@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:week_2/theme/colors.dart';
 
 import '../data/movie_data.dart';
+import '../utils/cinema_helpers.dart';
 
 class MovieList extends StatelessWidget {
   const MovieList({super.key});
@@ -15,7 +16,7 @@ class MovieList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Rekomendasi FIlm",
+            "Rekomendasi Film",
             style: GoogleFonts.londrinaSolid(
               color: AppColors.darkBrown,
               fontSize: 24,
@@ -37,8 +38,9 @@ class MovieList extends StatelessWidget {
               final movie = movies[index];
               return _buildMovieCard(
                 title: movie.title,
-                year: movie.releaseYear?.toString() ?? "Unknown",
+                year: movie.releaseYear ?? "Unknown",
                 rating: movie.rating.toString(),
+                ratingValue: movie.rating,
                 imagePath: movie.bannerAsset,
               );
             },
@@ -52,6 +54,7 @@ class MovieList extends StatelessWidget {
     required String title,
     required String year,
     required String rating,
+    required double ratingValue,
     required String imagePath,
   }) {
     return Column(
@@ -60,15 +63,12 @@ class MovieList extends StatelessWidget {
         Expanded(
           child: Container(
             width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              image: DecorationImage(
-                image: AssetImage(imagePath),
-                fit: BoxFit.cover,
-              ),
-            ),
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
             child: Stack(
+              fit: StackFit.expand,
               children: [
+                Image.asset(imagePath, fit: BoxFit.cover),
                 Positioned(
                   top: 8,
                   left: 8,
@@ -84,7 +84,11 @@ class MovieList extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.star, color: Colors.amber, size: 14),
+                        Icon(
+                          Icons.star,
+                          color: getStarColor(ratingValue),
+                          size: 14,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           rating,
@@ -98,6 +102,29 @@ class MovieList extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (ratingValue >= 4.8)
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.sageGreen,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        "Top Rated",
+                        style: GoogleFonts.poppins(
+                          color: AppColors.cream,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
                 Positioned(
                   left: 8,
                   right: 8,
@@ -105,7 +132,9 @@ class MovieList extends StatelessWidget {
                   child: SizedBox(
                     height: 36,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        debugPrint("Tombol Detail ditekan: $title");
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.darkBrown,
                         foregroundColor: Colors.white,

@@ -14,6 +14,7 @@ class Stats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Expanded(child: _buildStatItem(jumlahFilm, "Jumlah Film")),
         const SizedBox(width: 16),

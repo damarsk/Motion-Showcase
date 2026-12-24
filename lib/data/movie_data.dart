@@ -18,7 +18,7 @@ List<Movie> movies = [
   Movie(
     title: "Avenger Doomsday",
     releaseYear: "2026",
-    rating: 4.9,
+    rating: 4.0,
     genre: "Action",
     bannerAsset: "assets/images/doomsday.png",
   ),

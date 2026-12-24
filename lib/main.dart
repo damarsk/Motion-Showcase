@@ -48,7 +48,12 @@ class HomePage extends StatelessWidget {
                 BannerCinema(),
                 Stats(),
                 MovieList(),
-                CustomButton(text: "See More", onPressed: () {}),
+                CustomButton(
+                  text: "See More",
+                  onPressed: () {
+                    debugPrint("Tombol See More ditekan");
+                  },
+                ),
               ],
             ),
           ),
