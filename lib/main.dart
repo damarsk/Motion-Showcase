@@ -20,7 +20,15 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(body: SafeArea(child: Header())),
+      home: Scaffold(
+        backgroundColor: AppColors.cream,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            child: Column(children: [Header(), BannerCinema()]),
+          ),
+        ),
+      ),
     );
   }
 }
