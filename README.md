@@ -1,7 +1,7 @@
 # DaCinema — Katalog Favorit Mini
 
 ## Identitas
-- **Nama Lengkap:** Damar Syahada
+- **Nama Lengkap:** Damar Syahada Kusuma
 - **NIM:** 103022500007
 
 ## Tema
@@ -19,7 +19,7 @@ DaCinema adalah aplikasi Flutter satu halaman (statis) yang menampilkan katalog 
 Seluruh data film, banner, dan teks label diambil dari model data Dart (`Movie`, `Cinema`, dan `Map` `appInfo`), bukan ditulis langsung di widget.
 
 ## Screenshot
-![Screenshot Aplikasi DaCinema](screenshots/home.png)
+![Screenshot Aplikasi DaCinema](assets/screenshots/demo.jpeg)
 
 ## Struktur Project
 ```
