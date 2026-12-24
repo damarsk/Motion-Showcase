@@ -40,17 +40,13 @@ class BannerCinema extends StatelessWidget {
               alignment: Alignment.bottomLeft,
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(
-                  16.0,
-                ), // Samakan dengan radius luar
+                borderRadius: BorderRadius.circular(16.0),
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
                     Colors.transparent,
-                    Colors.black.withValues(
-                      alpha: 0.7,
-                    ), // Gradasi hitam di bawah
+                    Colors.black.withValues(alpha: 0.7),
                   ],
                 ),
               ),

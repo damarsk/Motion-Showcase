@@ -1,10 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'data/cinema_data.dart';
-import 'data/movie_data.dart';
 import 'theme/colors.dart';
-import 'utils/cinema_helpers.dart';
 import 'widgets/header.dart';
 import 'widgets/banner.dart';
 import 'widgets/stats.dart';
@@ -27,7 +24,7 @@ class MainApp extends StatelessWidget {
       builder: (context, child) {
         return const MaterialApp(
           debugShowCheckedModeBanner: false,
-          home: HomePage(), // Aman, karena build() HomePage jalan di dalam builder
+          home: HomePage(),
         );
       },
     );
@@ -44,7 +41,17 @@ class HomePage extends StatelessWidget {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
-          child: Column(children: [Header(), BannerCinema(), Stats()]),
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Header(),
+                BannerCinema(),
+                Stats(),
+                MovieList(),
+                CustomButton(text: "See More", onPressed: () {}),
+              ],
+            ),
+          ),
         ),
       ),
     );
