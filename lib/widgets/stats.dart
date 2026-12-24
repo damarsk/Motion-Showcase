@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:week_2/theme/colors.dart';
 
 import '../utils/cinema_helpers.dart';
+import '../data/cinema_data.dart';
 import '../data/movie_data.dart';
 
 class Stats extends StatelessWidget {
@@ -16,11 +17,26 @@ class Stats extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Expanded(child: _buildStatItem(jumlahFilm, "Jumlah Film")),
+        Expanded(
+          child: _buildStatItem(
+            jumlahFilm,
+            appInfo['statMovies'] ?? '',
+          ),
+        ),
         const SizedBox(width: 16),
-        Expanded(child: _buildStatItem(jumlahGenre, "Jumlah Genre")),
+        Expanded(
+          child: _buildStatItem(
+            jumlahGenre,
+            appInfo['statGenres'] ?? '',
+          ),
+        ),
         const SizedBox(width: 16),
-        Expanded(child: _buildStatItem(rataRataRating, "Avg Rating")),
+        Expanded(
+          child: _buildStatItem(
+            rataRataRating,
+            appInfo['statRating'] ?? '',
+          ),
+        ),
       ],
     );
   }
