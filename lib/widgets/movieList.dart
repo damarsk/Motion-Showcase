@@ -18,7 +18,7 @@ class MovieList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            appInfo['recommendations'] ?? '',
+            appInfo['myCollection'] ?? '',
             style: GoogleFonts.londrinaSolid(
               color: AppColors.darkBrown,
               fontSize: 24,

@@ -9,8 +9,8 @@ Cinema cinemaData = Cinema(
 const Map<String, String> appInfo = {
   'name': 'DaCinema',
   'tagline': 'Koleksi Film Terbaik',
-  'nowPlaying': 'Now Playing',
-  'recommendations': 'Rekomendasi Film',
+  'interest': 'Menarik untuk Ditonton',
+  'myCollection': 'Koleksi Film Saya',
   'detail': 'Detail',
   'topRated': 'Top Rated',
   'seeMore': 'See More',
