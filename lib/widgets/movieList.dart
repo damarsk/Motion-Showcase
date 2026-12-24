@@ -2,7 +2,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:week_2/theme/colors.dart';
 
+import '../data/cinema_data.dart';
 import '../data/movie_data.dart';
+import '../models/movie.dart';
 import '../utils/cinema_helpers.dart';
 
 class MovieList extends StatelessWidget {
@@ -16,7 +18,7 @@ class MovieList extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Rekomendasi Film",
+            appInfo['myCollection'] ?? '',
             style: GoogleFonts.londrinaSolid(
               color: AppColors.darkBrown,
               fontSize: 24,
@@ -24,131 +26,117 @@ class MovieList extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: movies.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 14,
-              mainAxisSpacing: 16,
-              childAspectRatio: 0.56,
-            ),
-            itemBuilder: (context, index) {
-              final movie = movies[index];
-              return _buildMovieCard(
-                title: movie.title,
-                year: movie.releaseYear ?? "Unknown",
-                rating: movie.rating.toString(),
-                ratingValue: movie.rating,
-                imagePath: movie.bannerAsset,
-              );
-            },
-          ),
+          for (final movie in movies) _buildMovieCard(movie),
         ],
       ),
     );
   }
 
-  Widget _buildMovieCard({
-    required String title,
-    required String year,
-    required String rating,
-    required double ratingValue,
-    required String imagePath,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Container(
-            width: double.infinity,
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
-            child: Stack(
-              fit: StackFit.expand,
+  Widget _buildMovieCard(Movie movie) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.darkBrown,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              movie.bannerAsset,
+              width: 90,
+              height: 130,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset(imagePath, fit: BoxFit.cover),
-                Positioned(
-                  top: 8,
-                  left: 8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.darkBrown,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.star,
-                          color: getStarColor(ratingValue),
-                          size: 14,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          rating,
-                          style: GoogleFonts.montserrat(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
+                Text(
+                  movie.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.londrinaSolid(
+                    color: AppColors.cream,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w500,
+                    height: 1.1,
                   ),
                 ),
-                if (ratingValue >= 4.8)
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.sageGreen,
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        "Top Rated",
-                        style: GoogleFonts.poppins(
-                          color: AppColors.cream,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                        ),
+                const SizedBox(height: 4),
+                Text(
+                  movie.releaseYear ?? "Unknown",
+                  style: GoogleFonts.poppins(
+                    color: AppColors.cream,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.star,
+                      color: getStarColor(movie.rating),
+                      size: 16,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      movie.rating.toString(),
+                      style: GoogleFonts.montserrat(
+                        color: AppColors.cream,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                  ),
-                Positioned(
-                  left: 8,
-                  right: 8,
-                  bottom: 8,
-                  child: SizedBox(
-                    height: 36,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        debugPrint("Tombol Detail ditekan: $title");
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.darkBrown,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
+                    if (movie.rating >= 4.8) ...[
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.sageGreen,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        padding: EdgeInsets.zero,
-                      ),
-                      child: Text(
-                        "Detail",
-                        style: GoogleFonts.londrinaSolid(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                        child: Text(
+                          appInfo['topRated'] ?? '',
+                          style: GoogleFonts.poppins(
+                            color: AppColors.cream,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 34,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      debugPrint("Tombol Detail ditekan: ${movie.title}");
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.cream,
+                      foregroundColor: AppColors.darkBrown,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                    ),
+                    child: Text(
+                      appInfo['detail'] ?? '',
+                      style: GoogleFonts.londrinaSolid(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -156,29 +144,8 @@ class MovieList extends StatelessWidget {
               ],
             ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          title,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: GoogleFonts.londrinaSolid(
-            color: AppColors.darkBrown,
-            fontSize: 17,
-            fontWeight: FontWeight.w500,
-            height: 1.1,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          year,
-          style: GoogleFonts.poppins(
-            color: AppColors.darkBrown,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

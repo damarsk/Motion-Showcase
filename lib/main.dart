@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'data/cinema_data.dart';
 import 'theme/colors.dart';
 import 'widgets/header.dart';
 import 'widgets/banner.dart';
@@ -49,7 +50,7 @@ class HomePage extends StatelessWidget {
                 Stats(),
                 MovieList(),
                 CustomButton(
-                  text: "See More",
+                  text: appInfo['seeMore'] ?? '',
                   onPressed: () {
                     debugPrint("Tombol See More ditekan");
                   },

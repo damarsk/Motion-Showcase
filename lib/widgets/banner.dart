@@ -18,7 +18,7 @@ class BannerCinema extends StatelessWidget {
           Container(
             margin: const EdgeInsets.only(bottom: 10),
             child: Text(
-              "Now Playing",
+              appInfo['interest'] ?? '',
               style: GoogleFonts.londrinaSolid(
                 color: AppColors.darkBrown,
                 fontSize: 24,
